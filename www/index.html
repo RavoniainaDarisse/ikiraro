@@ -1,0 +1,98 @@
+<!-- Lancer : python3 -m http.server 8080  puis ouvrir http://localhost:8080 -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reçu ikiraro Tsara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/html2canvas.min.js"></script>
+  <script src="lib/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== Formulaire (non imprimé) ===== -->
+    <section class="panel no-print">
+      <h1>Reçu ikiraro Tsara</h1>
+
+      <label>Nom
+        <input id="f-nom" type="text" value="Rasoanaivo Lalaina Hyacinthe">
+      </label>
+      <label>Lieu
+        <input id="f-lieu" type="text" value="Ambohitrimanjaka FKT Farahindra près école la Pensée">
+      </label>
+      <label>Contact
+        <input id="f-contact" type="text" value="034 08 456 65">
+      </label>
+      <label>Heure de livraison
+        <input id="f-heure" type="text" value="Midi">
+      </label>
+
+      <h2>Produits</h2>
+      <div id="rows"></div>
+      <button type="button" id="addRow" class="btn-light">+ Ajouter un produit</button>
+
+      <label>Frais (Ar)
+        <input id="f-frais" type="number" min="0" value="4000">
+      </label>
+
+      <label>Largeur du papier
+        <select id="f-paper">
+          <option value="58" selected>58 mm (mini imprimante)</option>
+          <option value="80">80 mm</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="button" id="printBtn">🖨️ Imprimer</button>
+        <button type="button" id="generatePDF" class="btn-light">📄 Télécharger en PDF</button>
+      </div>
+    </section>
+
+    <!-- ===== Reçu ===== -->
+    <section class="preview">
+      <div id="receipt">
+
+        <div class="r-header">
+          <img src="logo-thermal.png" alt="ikiraro Tsara" class="logo">
+          <p class="tagline">Mirary fahasalamana</p>
+        </div>
+
+        <div class="sep"></div>
+
+        <p class="date" id="r-date"></p>
+
+        <div class="info">
+          <div class="field"><span class="label">Nom</span><span class="value" id="r-nom"></span></div>
+          <div class="field"><span class="label">Lieu</span><span class="value" id="r-lieu"></span></div>
+          <div class="field"><span class="label">Contact</span><span class="value" id="r-contact"></span></div>
+          <div class="field"><span class="label">Heure de livraison</span><span class="value" id="r-heure"></span></div>
+        </div>
+
+        <div class="sep"></div>
+
+        <table>
+          <thead>
+            <tr><th>Produits</th><th class="num">Prix</th></tr>
+          </thead>
+          <tbody id="r-rows"></tbody>
+          <tfoot>
+            <tr class="total"><td>TOTAL</td><td class="num" id="r-total"></td></tr>
+          </tfoot>
+        </table>
+
+        <div class="sep"></div>
+
+        <p class="thanks">Misaotra !<br>Ikiraro Tsara !</p>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
